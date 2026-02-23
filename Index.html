@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WRAITH // Independent Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --off-black: #111111;
+    --panel: #161616;
+    --border: #2a2a2a;
+    --accent: #E8FF00;
+    --accent2: #FF3C3C;
+    --white: #F0EDE8;
+    --muted: #666;
+    --gutter: 2rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* CUSTOM SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem var(--gutter);
+    background: rgba(8,8,8,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .nav-logo span {
+    color: var(--white);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 8rem var(--gutter) 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(232,255,0,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(255,60,60,0.06) 0%, transparent 60%),
+      var(--black);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 13rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  h1 .outline {
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  h1 .accent-word {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.8;
+    animation: fadeIn 1s 0.3s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    animation: fadeIn 1s 0.5s both;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--accent);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-ticker {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--accent);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    padding: 0.5rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-inner span {
+    margin: 0 3rem;
+  }
+
+  /* SECTION SHARED */
+  section {
+    padding: 7rem var(--gutter);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '//';
+    color: var(--muted);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1;
+    margin-bottom: 3rem;
+  }
+
+  /* MUSIC SECTION */
+  .music-section {
+    background: var(--off-black);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .track-card {
+    background: var(--panel);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .track-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+
+  .track-card:hover::before { transform: scaleY(1); }
+  .track-card:hover { background: #1c1c1c; }
+
+  .track-num {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.3em;
+  }
+
+  .track-art {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .track-art-pattern {
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(232,255,0,0.03) 10px,
+      rgba(232,255,0,0.03) 20px
+    );
+  }
+
+  .play-btn {
+    position: absolute;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+  }
+
+  .play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(232,255,0,0.4);
+  }
+
+  .play-icon {
+    width: 0; height: 0;
+    border-left: 20px solid var(--black);
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    margin-left: 4px;
+  }
+
+  .track-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .track-info p {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .track-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: rgba(232,255,0,0.1);
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* WAVEFORM ANIMATION */
+  .waveform {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+  }
+
+  .wave-bar {
+    width: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: wave 1s ease-in-out infinite;
+  }
+
+  .wave-bar:nth-child(1) { height: 30%; animation-delay: 0s; }
+  .wave-bar:nth-child(2) { height: 70%; animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { height: 50%; animation-delay: 0.2s; }
+  .wave-bar:nth-child(4) { height: 90%; animation-delay: 0.3s; }
+  .wave-bar:nth-child(5) { height: 40%; animation-delay: 0.4s; }
+  .wave-bar:nth-child(6) { height: 75%; animation-delay: 0.15s; }
+  .wave-bar:nth-child(7) { height: 55%; animation-delay: 0.35s; }
+  .wave-bar:nth-child(8) { height: 85%; animation-delay: 0.05s; }
+
+  /* RHYMES SECTION */
+  .rhymes-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rhymes-section::before {
+    content: '"';
+    position: absolute;
+    top: 3rem; right: 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 25rem;
+    color: rgba(232,255,0,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .rhyme-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .rhyme-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+    background: var(--panel);
+  }
+
+  .rhyme-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .rhyme-card .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--accent);
+    line-height: 0.6;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .rhyme-text {
+    font-style: italic;
+    line-height: 2;
+    color: var(--white);
+    font-size: 13px;
+  }
+
+  .rhyme-text em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .rhyme-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* MERCH SECTION */
+  .merch-section {
+    background: var(--off-black);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .merch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+
+  .merch-card {
+    position: relative;
+    cursor: pointer;
+    group: true;
+  }
+
+  .merch-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--panel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .merch-card:hover .merch-img {
+    border-color: var(--accent);
+  }
+
+  .merch-visual {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(232,255,0,0.15);
+    text-align: center;
+  }
+
+  .merch-visual-icon {
+    font-size: 3rem;
+    filter: grayscale(1) brightness(0.4);
+  }
+
+  .merch-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--accent2);
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    padding: 0.3rem 0.6rem;
+    text-transform: uppercase;
+  }
+
+  .sold-out-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .merch-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .merch-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+
+  .price {
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .add-btn {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .add-btn:hover {
+    background: var(--accent);
+    color: var(--black);
+    border-color: var(--accent);
+  }
+
+  /* RESOURCES SECTION */
+  .resources-section {}
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .resource-card {
+    background: var(--panel);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .resource-card:hover { background: #1c1c1c; }
+
+  .resource-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .resource-cat {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .resource-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .resource-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    flex: 1;
+  }
+
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 0.5rem;
+    transition: gap 0.2s;
+  }
+
+  .resource-link:hover { gap: 0.75rem; }
+
+  /* ABOUT */
+  .about-section {
+    background: var(--off-black);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    aspect-ratio: 3/4;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: 'W';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 25rem;
+    color: rgba(232,255,0,0.05);
+    line-height: 1;
+  }
+
+  .about-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      transparent 0%,
+      rgba(232,255,0,0.05) 50%,
+      transparent 100%);
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  .about-visual-label {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .about-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p {
+    color: #999;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 1rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-item .label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* CONNECT / SOCIAL */
+  .connect-section {
+    text-align: center;
+    padding: 7rem var(--gutter);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .connect-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,255,0,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .connect-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 7rem);
+    line-height: 1;
+    margin-bottom: 2rem;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .social-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(232,255,0,0.05);
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 3rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .newsletter input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-right: none;
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    outline: none;
+  }
+
+  .newsletter input::placeholder { color: var(--muted); }
+  .newsletter input:focus { border-color: var(--accent); }
+
+  .newsletter .btn {
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.3); }
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-section {
+      grid-template-columns: 1fr;
+    }
+    .about-visual { display: none; }
+    .nav-links { display: none; }
+    h1 { font-size: 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">WRAITH<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#music">Music</a></li>
+    <li><a href="#rhymes">Rhymes</a></li>
+    <li><a href="#merch">Merch</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#connect"><span style="color:var(--accent)">Contact</span></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Independent Artist · Est. 2019 · Underground</div>
+    <h1>
+      <span class="outline">SPIT</span><br>
+      <span class="accent-word">FIRE,</span><br>
+      NO LABEL.
+    </h1>
+    <p class="hero-sub">
+      Raw bars. Unfiltered sound. No gatekeepers, no compromise.
+      Music built in the shadows and released into the streets.
+    </p>
+    <div class="hero-cta">
+      <a href="#music" class="btn btn-primary">▶ Listen Now</a>
+      <a href="#merch" class="btn btn-outline">Shop Merch</a>
+    </div>
+  </div>
+  <div class="hero-ticker">
+    <div class="ticker-inner">
+      <span>NEW DROP // "GHOST PROTOCOL" OUT NOW</span>
+      <span>◆</span>
+      <span>STREAM ON ALL PLATFORMS</span>
+      <span>◆</span>
+      <span>LIMITED MERCH AVAILABLE</span>
+      <span>◆</span>
+      <span>NEW DROP // "GHOST PROTOCOL" OUT NOW</span>
+      <span>◆</span>
+      <span>STREAM ON ALL PLATFORMS</span>
+      <span>◆</span>
+      <span>LIMITED MERCH AVAILABLE</span>
+      <span>◆</span>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="music-section" id="music">
+  <div class="section-label">Discography</div>
+  <div class="section-title">TRACKS</div>
+  <div class="music-grid">
+
+    <div class="track-card">
+      <div class="track-num">01 / SINGLE · 2024</div>
+      <div class="track-art">
+        <div class="track-art-pattern"></div>
+        <button class="play-btn"><div class="play-icon"></div></button>
+      </div>
+      <div class="track-info">
+        <h3>Ghost Protocol</h3>
+        <p>Produced by KRNKL</p>
+      </div>
+      <div class="track-meta">
+        <span class="tag">Boom Bap</span>
+        <div class="waveform">
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <span>3:47</span>
+      </div>
+    </div>
+
+    <div class="track-card">
+      <div class="track-num">02 / ALBUM · 2024</div>
+      <div class="track-art">
+        <div class="track-art-pattern" style="background-image: repeating-linear-gradient(135deg, transparent, transparent 10px, rgba(255,60,60,0.05) 10px, rgba(255,60,60,0.05) 20px);"></div>
+        <button class="play-btn"><div class="play-icon"></div></button>
+      </div>
+      <div class="track-info">
+        <h3>Neon Shadows LP</h3>
+        <p>12 Tracks · Self-Produced</p>
+      </div>
+      <div class="track-meta">
+        <span class="tag">Concept Album</span>
+        <div class="waveform">
+          <div class="wave-bar" style="animation-delay:0.2s"></div><div class="wave-bar" style="animation-delay:0.4s"></div>
+          <div class="wave-bar" style="animation-delay:0.1s"></div><div class="wave-bar" style="animation-delay:0.3s"></div>
+          <div class="wave-bar" style="animation-delay:0.5s"></div><div class="wave-bar" style="animation-delay:0s"></div>
+          <div class="wave-bar" style="animation-delay:0.25s"></div><div class="wave-bar" style="animation-delay:0.45s"></div>
+        </div>
+        <span>44:12</span>
+      </div>
+    </div>
+
+    <div class="track-card">
+      <div class="track-num">03 / COLLAB · 2023</div>
+      <div class="track-art">
+        <div class="track-art-pattern" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(232,255,0,0.04) 8px, rgba(232,255,0,0.04) 16px);"></div>
+        <button class="play-btn"><div class="play-icon"></div></button>
+      </div>
+      <div class="track-info">
+        <h3>Cipher Nights</h3>
+        <p>ft. Blaze & Mo Stacks</p>
+      </div>
+      <div class="track-meta">
+        <span class="tag">Freestyle</span>
+        <div class="waveform">
+          <div class="wave-bar" style="animation-delay:0.15s"></div><div class="wave-bar" style="animation-delay:0.35s"></div>
+          <div class="wave-bar" style="animation-delay:0.05s"></div><div class="wave-bar" style="animation-delay:0.25s"></div>
+          <div class="wave-bar" style="animation-delay:0.45s"></div><div class="wave-bar" style="animation-delay:0.1s"></div>
+          <div class="wave-bar" style="animation-delay:0.3s"></div><div class="wave-bar" style="animation-delay:0.5s"></div>
+        </div>
+        <span>5:21</span>
+      </div>
+    </div>
+
+    <div class="track-card">
+      <div class="track-num">04 / EP · 2023</div>
+      <div class="track-art">
+        <div class="track-art-pattern" style="background-image: repeating-linear-gradient(-45deg, transparent, transparent 6px, rgba(232,255,0,0.03) 6px, rgba(232,255,0,0.03) 12px);"></div>
+        <button class="play-btn"><div class="play-icon"></div></button>
+      </div>
+      <div class="track-info">
+        <h3>Static EP</h3>
+        <p>5 Tracks · Produced by WRAITH</p>
+      </div>
+      <div class="track-meta">
+        <span class="tag">Dark Rap</span>
+        <div class="waveform">
+          <div class="wave-bar" style="animation-delay:0.3s"></div><div class="wave-bar" style="animation-delay:0.1s"></div>
+          <div class="wave-bar" style="animation-delay:0.4s"></div><div class="wave-bar" style="animation-delay:0.2s"></div>
+          <div class="wave-bar" style="animation-delay:0s"></div><div class="wave-bar" style="animation-delay:0.35s"></div>
+          <div class="wave-bar" style="animation-delay:0.15s"></div><div class="wave-bar" style="animation-delay:0.45s"></div>
+        </div>
+        <span>18:44</span>
+      </div>
+    </div>
+
+  </div>
+  <div style="margin-top:2rem;text-align:center;">
+    <a href="#" class="btn btn-outline">View Full Discography →</a>
+  </div>
+</section>
+
+<!-- RHYMES -->
+<section class="rhymes-section" id="rhymes">
+  <div class="section-label">Bars & Verses</div>
+  <div class="section-title">RHYMES</div>
+  <div class="rhyme-cards">
+
+    <div class="rhyme-card">
+      <span class="quote-mark">"</span>
+      <p class="rhyme-text">
+        They say the pen is mightier—<br>
+        mine cuts through <em>bulletproof glass,</em><br>
+        every syllable a cipher,<br>
+        every bar a first-and-last.
+      </p>
+      <div class="rhyme-footer">
+        <span>Ghost Protocol — 2024</span>
+        <span class="tag">Verse 1</span>
+      </div>
+    </div>
+
+    <div class="rhyme-card">
+      <span class="quote-mark">"</span>
+      <p class="rhyme-text">
+        Underground but <em>overground thoughts,</em><br>
+        crawling through the static while the others get bought—<br>
+        no advance, just the advance of my craft,<br>
+        no deal that makes me stop and do the math.
+      </p>
+      <div class="rhyme-footer">
+        <span>Static EP — 2023</span>
+        <span class="tag">Hook</span>
+      </div>
+    </div>
+
+    <div class="rhyme-card">
+      <span class="quote-mark">"</span>
+      <p class="rhyme-text">
+        I built my catalog like <em>bricks in the dark,</em><br>
+        no spotlight—just the glow of a spark.<br>
+        They'll find the archive when the story is done,<br>
+        a whole movement started by <em>one.</em>
+      </p>
+      <div class="rhyme-footer">
+        <span>Cipher Nights — 2023</span>
+        <span class="tag">Bridge</span>
+      </div>
+    </div>
+
+  </div>
+  <div style="margin-top:2.5rem;display:flex;gap:1rem;">
+    <a href="#" class="btn btn-primary">Submit a Cipher Response</a>
+    <a href="#" class="btn btn-outline">Full Lyrics →</a>
+  </div>
+</section>
+
+<!-- MERCH -->
+<section class="merch-section" id="merch">
+  <div class="section-label">Official Store</div>
+  <div class="section-title">MERCH</div>
+  <div class="merch-grid">
+
+    <div class="merch-card">
+      <div class="merch-img">
+        <div class="merch-visual">WR<br>AITH</div>
+        <div class="merch-badge">NEW</div>
+      </div>
+      <div class="merch-info">
+        <h3>WRAITH Oversized Tee</h3>
+        <p style="font-size:11px;color:var(--muted);margin-top:0.25rem;">100% Heavyweight Cotton · Black</p>
+        <div class="merch-price">
+          <span class="price">$38</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="merch-card">
+      <div class="merch-img" style="aspect-ratio:1;">
+        <div class="merch-visual" style="font-size:3rem;color:rgba(232,255,0,0.2);">GHOST<br>PROTOCOL</div>
+      </div>
+      <div class="merch-info">
+        <h3>Ghost Protocol Vinyl</h3>
+        <p style="font-size:11px;color:var(--muted);margin-top:0.25rem;">12" · 45RPM · Limited to 200</p>
+        <div class="merch-price">
+          <span class="price">$24</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="merch-card">
+      <div class="merch-img">
+        <div class="merch-visual" style="font-size:7rem;color:rgba(255,60,60,0.15);">🧢</div>
+        <div class="merch-badge" style="background:var(--border);color:var(--muted);">FEW LEFT</div>
+      </div>
+      <div class="merch-info">
+        <h3>5-Panel Snapback</h3>
+        <p style="font-size:11px;color:var(--muted);margin-top:0.25rem;">Embroidered Logo · Adjustable</p>
+        <div class="merch-price">
+          <span class="price">$42</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="merch-card">
+      <div class="merch-img">
+        <div class="merch-visual" style="font-size:6rem;color:rgba(232,255,0,0.1);">📼</div>
+        <div class="sold-out-overlay">SOLD OUT</div>
+      </div>
+      <div class="merch-info">
+        <h3>Neon Shadows Cassette</h3>
+        <p style="font-size:11px;color:var(--muted);margin-top:0.25rem;">Retro Edition · Custom Case</p>
+        <div class="merch-price">
+          <span class="price" style="color:var(--muted);">$18</span>
+          <button class="add-btn" disabled style="opacity:0.4;cursor:not-allowed;">Sold Out</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources-section" id="resources">
+  <div class="section-label">Level Up</div>
+  <div class="section-title">RESOURCES</div>
+  <p style="color:var(--muted);font-size:13px;max-width:500px;margin-bottom:0.5rem;line-height:1.8;">
+    Tools, links, and knowledge to sharpen your craft. No gatekeeping — if it helped me, it can help you.
+  </p>
+  <div class="resources-grid">
+
+    <div class="resource-card">
+      <span class="resource-icon">🎤</span>
+      <span class="resource-cat">Lyricism</span>
+      <h3>RhymeZone</h3>
+      <p>The go-to rhyme dictionary. Find multisyllabic rhymes, near-rhymes, and phonetic matches to level up your wordplay.</p>
+      <a href="https://www.rhymezone.com" target="_blank" class="resource-link">Visit →</a>
+    </div>
+
+    <div class="resource-card">
+      <span class="resource-icon">🎵</span>
+      <span class="resource-cat">Beat Making</span>
+      <h3>Splice Sounds</h3>
+      <p>Royalty-free samples, drum kits, and loops. Build your own beats or find the perfect sound for your next track.</p>
+      <a href="https://splice.com" target="_blank" class="resource-link">Visit →</a>
+    </div>
+
+    <div class="resource-card">
+      <span class="resource-icon">📖</span>
+      <span class="resource-cat">Writing</span>
+      <h3>Daily Freestyle Journal</h3>
+      <p>Write 16 bars every morning. No filter. No erasing. Build your vocabulary and internal rhyme sense through pure repetition.</p>
+      <a href="#rhymes" class="resource-link">My Method →</a>
+    </div>
+
+    <div class="resource-card">
+      <span class="resource-icon">🎙️</span>
+      <span class="resource-cat">Recording</span>
+      <h3>Home Studio Setup Guide</h3>
+      <p>How to record quality audio in a small room on a budget — acoustic treatment, mic placement, and DAW tips.</p>
+      <a href="#" class="resource-link">Read Guide →</a>
+    </div>
+
+    <div class="resource-card">
+      <span class="resource-icon">📡</span>
+      <span class="resource-cat">Distribution</span>
+      <h3>DistroKid</h3>
+      <p>Upload unlimited tracks to Spotify, Apple Music, and 150+ platforms for a flat annual fee. Stay independent.</p>
+      <a href="https://distrokid.com" target="_blank" class="resource-link">Visit →</a>
+    </div>
+
+    <div class="resource-card">
+      <span class="resource-icon">🧠</span>
+      <span class="resource-cat">Theory</span>
+      <h3>Hip Hop History Deep Dive</h3>
+      <p>From the Bronx block parties to today — studying the roots makes your bars richer. A curated playlist and reading list.</p>
+      <a href="#" class="resource-link">Explore →</a>
+    </div>
+
+    <div class="resource-card">
+      <span class="resource-icon">🤝</span>
+      <span class="resource-cat">Community</span>
+      <h3>Open Cipher Discord</h3>
+      <p>Drop in, spit bars, get feedback. Weekly themed battles, producer collabs, and a growing community of independent artists.</p>
+      <a href="#" class="resource-link">Join Discord →</a>
+    </div>
+
+    <div class="resource-card">
+      <span class="resource-icon">💡</span>
+      <span class="resource-cat">Business</span>
+      <h3>DIY Music Marketing</h3>
+      <p>Playlist pitching, social media timing, press kit templates. Grow your fanbase without a label machine behind you.</p>
+      <a href="#" class="resource-link">Read More →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <span class="about-visual-label">WRAITH // EST. 2019</span>
+  </div>
+  <div class="about-text">
+    <div class="section-label">The Story</div>
+    <h2>FROM THE BLOCK<br>TO THE <span style="color:var(--accent)">STREAM.</span></h2>
+    <p>
+      Started recording in a closet with a $40 USB mic and a dream too loud to be quiet.
+      No label. No manager. Just bars, beats, and the unshakeable belief that
+      the music would find its people.
+    </p>
+    <p>
+      WRAITH blends classic boom bap with dark cinematic production — stories
+      from the margins, told with precision. Every project is self-funded,
+      self-released, and built on pure craft.
+    </p>
+    <p>
+      The mission: prove that independence is the flex.
+    </p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="num">4</span>
+        <span class="label">Projects</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">47K</span>
+        <span class="label">Monthly Listeners</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">0</span>
+        <span class="label">Labels</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="connect-section" id="connect">
+  <div class="section-label" style="justify-content:center;">Stay Connected</div>
+  <h2>DON'T<br><span style="-webkit-text-stroke:1px var(--white);color:transparent;">SLEEP</span><br><span style="color:var(--accent)">ON IT.</span></h2>
+  <p style="color:var(--muted);font-size:13px;max-width:400px;margin:0 auto;">
+    New drops, cipher invites, exclusive merch drops — straight to your inbox.
+  </p>
+  <div class="newsletter">
+    <input type="email" placeholder="your@email.com">
+    <button class="btn btn-primary">Subscribe</button>
+  </div>
+  <div class="social-links">
+    <a href="#" class="social-link">🎵 Spotify</a>
+    <a href="#" class="social-link">🎵 Apple Music</a>
+    <a href="#" class="social-link">▶ YouTube</a>
+    <a href="#" class="social-link">📸 Instagram</a>
+    <a href="#" class="social-link">🎵 SoundCloud</a>
+    <a href="#" class="social-link">🎵 Bandcamp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2024 WRAITH. All Rights Reserved.</span>
+  <span style="color:var(--accent)">WRAITH.</span>
+  <span>Built Independent · Stays Independent</span>
+</footer>
+
+<script>
+  // Play button interaction
+  document.querySelectorAll('.play-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const icon = this.querySelector('.play-icon');
+      if (this.dataset.playing) {
+        icon.style.cssText = '';
+        delete this.dataset.playing;
+      } else {
+        icon.style.cssText = 'width:14px;height:14px;border:none;background:var(--black);border-radius:2px;margin-left:0;';
+        this.dataset.playing = true;
+      }
+    });
+  });
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.track-card, .rhyme-card, .merch-card, .resource-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(card);
+  });
+
+  // Newsletter
+  document.querySelector('.newsletter .btn').addEventListener('click', function() {
+    const input = document.querySelector('.newsletter input');
+    if (input.value) {
+      this.textContent = '✓ Subscribed';
+      this.style.background = '#111';
+      this.style.color = 'var(--accent)';
+      input.value = '';
+    }
+  });
+</script>
+</body>
+</html>
